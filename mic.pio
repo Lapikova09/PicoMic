@@ -1,0 +1,21 @@
+.program mic
+.side_set 2
+; bit 0 SCK, bit 1 WS. Prime the one-bit I2S delay.
+set x, 30 side 0
+nop side 1
+.wrap_target
+left_bits:
+    nop side 0 [1]
+    in pins, 1 side 1
+    jmp x-- left_bits side 1
+    set x, 30 side 2 [1]
+    in pins, 1 side 3
+    nop side 3
+right_bits:
+    nop side 2 [1]
+    nop side 3
+    jmp x-- right_bits side 3
+    set x, 30 side 0 [1]
+    nop side 1
+    nop side 1
+.wrap
